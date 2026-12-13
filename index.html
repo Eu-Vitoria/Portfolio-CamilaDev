@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Camila Costa — Desenvolvedora Web & Aplicativos</title>
+<meta name="description" content="Camila Costa, desenvolvedora web e de aplicativos. Portfólio com projetos, habilidades e contato.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#F8F6F1;--bg2:#EDE5D8;--lav:#E6DDF4;--lil:#C7B5E8;--ink:#28262D;--mut:#645e5a;--rose:#C98B9B;--win:#FDFBF7;--sh:#28262D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#19171d;--bg2:#221f28;--lav:#332d40;--lil:#9d8bc4;--ink:#ECE6F5;--mut:#aaa3b4;--rose:#d79aab;--win:#242129;--sh:#0b0a0e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#19171d;--bg2:#221f28;--lav:#332d40;--lil:#9d8bc4;--ink:#ECE6F5;--mut:#aaa3b4;--rose:#d79aab;--win:#242129;--sh:#0b0a0e;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Fraunces",Georgia,serif;transition:background .5s,color .5s;overflow-x:hidden;
+background-image:radial-gradient(var(--bg2) 1px,transparent 1px);background-size:18px 18px}
+body.themed *{transition:background-color .5s,border-color .5s,color .5s}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:.82rem}.px{font-family:"VT323",monospace;font-size:1.2rem;letter-spacing:.04em}
+a{color:inherit}:focus-visible{outline:2.5px solid var(--rose);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute;left:-9999px}
+
+/* boot */
+
+#boot{position:fixed;inset:0;z-index:100;background:#28262D;color:#E6DDF4;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#boot.off{opacity:0;visibility:hidden}#boot .box{width:min(420px,86vw)}
+#boot pre{margin:0 0 18px;min-height:7.5em;white-space:pre-wrap}#boot .bar{height:12px;border:1.5px solid #C7B5E8;padding:2px}
+#boot .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#C7B5E8 0 8px,transparent 8px 11px);transition:width .3s steps(8)}
+#boot small{display:block;margin-top:14px;opacity:.6}
+
+/* menubar */
+
+.menubar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;height:46px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--win);border-bottom:1.5px solid var(--ink)}
+.menubar::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--win);z-index:-1}
+.menubar .logo{font-family:"VT323";font-size:1.5rem;border:0;background:none;padding:0 8px 0 2px;display:flex;gap:6px;align-items:center}
+.menubar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.menubar nav a{padding:4px 10px;text-decoration:none;border-radius:3px;white-space:nowrap}
+.menubar nav a:hover,.menubar nav a.on{background:var(--ink);color:var(--bg)}
+.menubar .sp{flex:1}.tool{border:1.5px solid var(--ink);background:var(--bg);padding:2px 10px;border-radius:3px;box-shadow:2px 2px 0 var(--sh);min-height:30px}
+.tool:active{transform:translate(2px,2px);box-shadow:none}
+#clk{display:none}@media(min-width:760px){#clk{display:inline}}
+
+/* windows */
+
+.win{background:var(--win);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--sh);border-radius:6px;overflow:hidden}
+.tb{display:flex;align-items:center;gap:6px;padding:5px 10px;border-bottom:1.5px solid var(--ink);background:var(--lil) repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.28) 2px 3px);color:#28262D}
+.tb b{font-weight:500;flex:1}.tb i{width:11px;height:11px;border:1.5px solid #28262D;border-radius:50%;background:var(--win)}.tb i:first-child{background:var(--rose)}
+.body{padding:18px 20px}
+section{max-width:1120px;margin:0 auto;padding:84px 20px 20px}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-style:italic;font-weight:400;margin-bottom:8px}
+.sub{color:var(--mut);max-width:60ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:4px;background:var(--lil);color:#28262D;text-decoration:none;box-shadow:3px 3px 0 var(--sh);font-family:"DM Mono",monospace;font-size:.88rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sh)}.btn:active{transform:translate(3px,3px);box-shadow:0 0 0}
+.btn.alt{background:var(--win);color:var(--ink)}.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;background:var(--bg2);color:var(--ink);box-shadow:none}
+
+/* hero */
+
+#home{padding-top:110px;display:grid;gap:30px;grid-template-columns:1.15fr .85fr;align-items:center;min-height:100vh}
+.name{font-size:clamp(3.4rem,11vw,8rem);letter-spacing:-.03em;line-height:.88}
+.name span{display:block}.name span:last-child{font-style:italic;font-weight:400;margin-left:.6em;color:var(--rose)}
+.role{margin:18px 0 6px;font-size:1.2rem}.tag{color:var(--mut);max-width:44ch;margin:0 0 22px}
+.avail{display:inline-flex;gap:8px;align-items:center;border:1.5px dashed var(--ink);padding:3px 12px;border-radius:99px;margin-bottom:20px;background:var(--win)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rose);animation:bl 1.6s infinite steps(2)}@keyframes bl{50%{opacity:.25}}
+.stage{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.stage svg{width:100%;height:100%;overflow:visible}
+.fl{position:absolute;padding:3px 10px;border:1.5px solid var(--ink);background:var(--win);border-radius:4px;box-shadow:3px 3px 0 var(--sh);will-change:transform;transition:transform .2s ease-out;user-select:none}
+.cur{animation:cb 1s steps(2) infinite}@keyframes cb{50%{opacity:0}}
+@media(max-width:820px){#home{grid-template-columns:1fr;min-height:auto}.stage{max-width:340px}}
+
+/* sobre */
+
+.quest{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.quest .win:nth-child(2){transform:translateY(22px)}.quest .win:nth-child(3){transform:translateY(-8px)}
+@media(max-width:700px){.quest .win{transform:none!important}}
+.chip{display:inline-block;margin:4px 6px 0 0;padding:1px 10px;border:1.5px solid var(--ink);border-radius:99px;background:var(--lav)}
+.big{font-size:2.6rem;font-family:"VT323";line-height:1;color:var(--rose)}
+/* skills */
+
+.inv{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slot{border:1.5px solid var(--ink);background:var(--bg);padding:10px 8px;text-align:left;border-radius:3px;display:flex;gap:8px;align-items:center;min-height:48px;transition:background .15s,transform .15s}
+.slot:hover,.slot:focus-visible{background:var(--lil);color:#28262D;transform:translateY(-2px)}
+.slot em{font-style:normal;font-family:"VT323";font-size:1.3rem;width:26px;text-align:center;color:var(--rose)}.slot:hover em{color:#28262D}
+#desc{margin-top:20px;min-height:3.4em;border:1.5px dashed var(--ink);padding:10px 16px;background:var(--win);border-radius:4px}
+
+/* projetos */
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:26px}
+.fold{background:none;border:0;display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:6px;text-align:center}
+.fold svg{width:92px;transition:transform .25s}.fold:hover svg,.fold:focus-visible svg{transform:translateY(-4px) rotate(-3deg)}
+.fold:hover .lb,.fold:focus-visible .lb{background:var(--ink);color:var(--bg)}.lb{padding:0 8px}.fold small{color:var(--mut)}
+dialog{padding:0;border:0;background:none;color:var(--ink);width:min(760px,94vw);max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(40,38,45,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:op .35s cubic-bezier(.2,1.2,.4,1)}@keyframes op{from{opacity:0;transform:scale(.88) translateY(24px)}}
+dialog .win{max-height:90vh;overflow:auto}
+.pv{aspect-ratio:16/7;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:16px;background:var(--lav)}.pv svg{width:100%;height:100%;display:block}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.xbtn{border:0;background:none;font-family:"VT323";font-size:1.2rem;color:#28262D}
+
+/* em desenvolvimento */
+.wip{display:inline-flex;gap:6px;align-items:center;margin:4px 6px 0 0;padding:1px 10px;border:1.5px dashed var(--ink);border-radius:99px;background:var(--lav);color:var(--ink);font-family:"DM Mono",monospace;font-size:.75rem;white-space:nowrap}
+
+/* contato */
+.mail{max-width:680px}.row{display:flex;gap:12px;border-bottom:1px dashed var(--mut);padding:6px 0}.row span:first-child{color:var(--mut);width:84px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+footer{max-width:1120px;margin:60px auto 0;padding:24px 20px 40px;border-top:1.5px dashed var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.split .mail{max-width:none;transition:transform .25s,box-shadow .25s}.split .mail:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sh)}
+.env{display:block;width:76px;margin:0 0 14px;transition:transform .3s}.mail:hover .env{transform:rotate(-6deg) translateY(-3px)}.fl2{transform-box:fill-box;transform-origin:50% 0;transition:transform .3s}.mail:hover .fl2{transform:scaleY(.5)}
+.wa{display:flex;flex-direction:column}
+.wh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#28262D;color:#E6DDF4;border-bottom:1.5px solid var(--ink)}.wh svg{flex:none}.wh b{display:block;line-height:1.2;font-weight:500}.wh small{color:#C7B5E8}
+.wc{padding:16px 14px;display:flex;flex-direction:column;gap:8px;background:var(--lav) radial-gradient(var(--lil) 1px,transparent 1px) 0 0/16px 16px;min-height:220px}
+.bub{max-width:84%;margin:0;padding:7px 12px 3px;border:1.5px solid var(--ink);border-radius:2px 12px 12px 12px;background:var(--win);line-height:1.4}
+.bub time{display:block;text-align:right;font:.7rem "DM Mono",monospace;color:var(--mut)}
+.split.in .bub{animation:pop .45s backwards;animation-delay:calc(var(--i)*.35s + .3s)}
+.wi{display:flex;gap:8px;padding:10px 12px;border-top:1.5px solid var(--ink);background:var(--bg2);align-items:center}.wi div{flex:1;padding:6px 14px;border:1.5px solid var(--ink);border-radius:99px;background:var(--win);color:var(--mut)}
+.wn{margin:0;padding:10px 14px 0;color:var(--mut)}.wa .acts{padding:12px 14px 16px}.waB{background:var(--ink);color:var(--lil);width:100%;justify-content:center;padding:13px 18px;font-size:.95rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-1.5px;position:relative;z-index:1}
+.tab{border:1.5px solid var(--ink);border-bottom:0;background:var(--lav);padding:6px 14px 6px 10px;border-radius:6px 6px 0 0;display:flex;gap:8px;align-items:center;transition:transform .2s,background .2s}.tab svg{width:20px}.tab:hover{transform:translateY(-3px)}.tab[aria-selected=true]{background:var(--win);padding-bottom:9px}.tab small{color:var(--mut)}
+#inv{display:block}#panel{border:1.5px solid var(--ink);background:var(--win);box-shadow:5px 5px 0 var(--sh);border-radius:0 6px 6px 6px;padding:20px}
+#panel .slots{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.slot{animation:pop .35s backwards;animation-delay:calc(var(--i)*40ms)}.slot.sel{background:var(--ink);color:var(--bg)}.slot.sel em{color:var(--lil)}
+/* status widget + toast */
+#stat{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:215px;font-size:.78rem}#stat .body{padding:8px 12px}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;z-index:90;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;transition:.4s;pointer-events:none;text-align:center;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){#stat{display:none}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="boot" role="status"><div class="box px"><pre id="bl"></pre><div class="bar"><i id="bf"></i></div><small data-i18n="skip">clique para pular</small></div></div>
+ 
+<header class="menubar">
+ <button class="logo tool" style="box-shadow:none;border:0;background:none" id="lg" aria-label="Camila Costa"><svg width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill="#C98B9B" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/></svg>Camila.Dev</button>
+ <nav aria-label="Menu"><a href="#home" data-i18n="m1">Início</a><a href="#about" data-i18n="m2">Sobre</a><a href="#skills" data-i18n="m3">Inventário</a><a href="#projects" data-i18n="m4">Projetos</a><a href="#contact" data-i18n="m5">Contato</a></nav>
+ <span class="sp"></span><span id="clk" class="mono"></span>
+ <button class="tool mono" id="bLang" aria-label="Language">PT/EN</button>
+ <button class="tool mono" id="bTheme" aria-label="Tema"></button>
+</header>
+ 
+<main>
+<section id="home">
+ <div>
+  <div class="avail mono"><i class="dot"></i><span data-i18n="avail">disponível para novos projetos</span></div>
+  <h1 class="name" aria-label="Camila Costa"><span>CAMILA</span><span>Costa</span></h1>
+  <p class="role px" style="font-size:1.6rem" data-i18n="role">Desenvolvedora Web & Aplicativos</p>
+  <p class="tag" data-i18n="tag">Transformando ideias em experiências digitais, uma linha de código por vez.</p>
+  <a class="btn" href="#projects" data-i18n="cta1">Abrir projetos</a> <a class="btn alt" href="#contact" data-i18n="cta2">Enviar mensagem</a>
+ </div>
+ <div class="stage" id="stage" aria-hidden="true">
+  <svg viewBox="0 0 400 400"><rect x="60" y="40" width="280" height="230" rx="14" fill="var(--bg2)" stroke="var(--ink)" stroke-width="3"/><rect x="82" y="62" width="236" height="186" rx="6" fill="var(--lav)" stroke="var(--ink)" stroke-width="3"/>
+  <g fill="var(--rose)" shape-rendering="crispEdges" transform="translate(150 100) scale(11)"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="var(--rose)"/></g>
+  <text x="96" y="232" font-family="VT323" font-size="24" fill="var(--ink)">&gt; hello_world<tspan class="cur">_</tspan></text>
+  <rect x="150" y="270" width="100" height="26" fill="var(--bg2)" stroke="var(--ink)" stroke-width="3"/><rect x="110" y="296" width="180" height="16" rx="4" fill="var(--lil)" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="312" cy="258" r="5" fill="var(--rose)"/></svg>
+  <span class="fl px" data-d="26" style="top:2%;right:0">&lt;/&gt;</span>
+  <span class="fl px" data-d="-20" style="bottom:12%;left:-4%">.zip ♥</span>
+  <span class="fl px" data-d="34" style="bottom:2%;right:6%">100% café</span>
+ </div>
+</section>
+ 
+<section id="about">
+ <div class="rv"><h2 data-i18n="aT">Quest log</h2><p class="sub" data-i18n="aS">Uma trajetória ainda em andamento, com muitos saves pela frente.</p></div>
+ <div class="quest rv">
+  <article class="win"><div class="tb mono"><i></i><b data-i18n="a1t">personagem.sav</b></div><div class="body"><div class="big" data-i18n="a1n">4º semestre</div><p data-i18n="a1">Estudante de Análise e Desenvolvimento de Sistemas, aprendendo na prática o que vira produto de verdade.</p></div></article>
+  <article class="win"><div class="tb mono"><i></i><b data-i18n="a2t">missao_atual.txt</b></div><div class="body"><p data-i18n="a2">Gosto de pegar uma ideia solta e transformar em um projeto que funciona: do rascunho no Figma ao botão que realmente faz algo.</p></div></article>
+  <article class="win"><div class="tb mono"><i></i><b data-i18n="a3t">side_quests.dir</b></div><div class="body"><p data-i18n="a3">Sempre estudando algo novo, e curiosa por tudo que fica ao redor do código:</p><span class="chip">web</span><span class="chip">apps</span><span class="chip">hardware</span><span class="chip">design</span><span class="chip" data-i18n="a3c">tecnologia</span></div></article>
+ </div>
+</section>
+ 
+<section id="skills">
+ <div class="rv"><h2 data-i18n="sT">Inventário</h2><p class="sub" data-i18n="sS">Ferramentas que carrego na mochila. Passe o mouse ou use o teclado para inspecionar cada item.</p></div>
+ <div class="inv rv" id="inv"></div>
+ <p id="desc" class="mono" aria-live="polite" data-i18n="sD">Selecione um item.</p>
+</section>
+ 
+<section id="projects">
+ <div class="rv"><h2 data-i18n="pT">Meus Documentos</h2><p class="sub" data-i18n="pS">Cada projeto é uma pasta. Abra uma para ver o preview, as tecnologias e os links.</p></div>
+ <div class="win rv"><div class="tb mono"><i></i><i></i><b>C:\camila\projetos\</b></div><div class="desk" id="desk"></div></div>
+</section>
+ 
+<section id="contact">
+ <div class="rv"><h2 data-i18n="cT">Caixa de entrada</h2><p class="sub" data-i18n="cS">Tem uma ideia, vaga ou projeto? A mensagem abaixo já está quase pronta.</p></div>
+ <div class="split rv"><div class="win mail"><div class="tb mono"><i></i><i></i><b data-i18n="cW">nova_mensagem</b></div><div class="body"><svg class="env" viewBox="0 0 72 52" aria-hidden="true"><rect x="3" y="8" width="66" height="40" fill="var(--lav)" stroke="var(--ink)" stroke-width="3"/><path class="fl2" d="M3 8l33 24 33-24z" fill="var(--lil)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="30" r="4" fill="var(--rose)"/></svg>
+  <div class="row mono"><span data-i18n="cTo">Para:</span><a href="mailto:camila.devp@gmail.com">camila.devp@gmail.com</a></div>
+  <div class="row mono"><span data-i18n="cSub">Assunto:</span><span data-i18n="cSv">Vamos construir algo juntas?</span></div>
+  <p data-i18n="cB" style="margin:18px 0">Oi, Camila! Vi seu portfólio e gostaria de conversar sobre...</p>
+  <a class="btn" id="mailBtn" href="mailto:camila.devp@gmail.com">✉ <span data-i18n="cBtn">Enviar e-mail</span></a>
+  <div class="links"><a class="btn alt" href="https://github.com/Eu-Vitoria" target="_blank" rel="noopener">GitHub</a><a class="btn alt" href="https://linkedin.com/in/camila-vitória-dos-santos-da-costa-390596362" target="_blank" rel="noopener">LinkedIn</a></div>
+ </div></div>
+ <div class="win wa"><div class="tb mono"><i></i><i></i><b data-i18n="waW">whatsapp_preview</b></div>
+  <div class="wh"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#C7B5E8" stroke="#E6DDF4" stroke-width="2"/><g shape-rendering="crispEdges" transform="translate(9 10) scale(2.2)"><path fill="#C98B9B" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/></g></svg><div><b data-i18n="waN">Camila Costa</b><small class="mono" data-i18n="waS">disponível para conversar</small></div></div>
+  <div class="wc"><p class="bub" style="--i:0"><span data-i18n="w1">Oi! Que bom ter você por aqui.</span><time>09:41</time></p><p class="bub" style="--i:1"><span data-i18n="w2">Está procurando uma desenvolvedora para seu projeto?</span><time>09:41</time></p><p class="bub" style="--i:2"><span data-i18n="w3">Vamos conversar? ♡</span><time>09:42</time></p></div>
+  <div class="wi" aria-hidden="true"><div class="mono" data-i18n="wIn">Digite uma mensagem</div><span>➤</span></div>
+  <p class="wn mono" data-i18n="wNote">Prévia visual ilustrativa. Não é um chat real.</p>
+  <div class="acts" style="width:100%"><a class="btn waB" id="waBtn" href="https://wa.me/5541987836604?text=Ol%C3%A1%2C%20Camila!%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .5c-1-.5-2-1.5-2.5-2.5l.5-1-1-2z" fill="currentColor"/></svg><span data-i18n="waBtn">Conversar no WhatsApp</span></a></div>
+ </div>
+</div>
+</section>
+</main>
+<footer class="mono"><span data-i18n="f1">Feito com carinho e café por Camila Costa</span><span>© 2026 · camila.dev v1.0</span></footer>
+ 
+<aside id="stat" class="win" aria-label="Status"><div class="tb mono"><i></i><b>status.sys</b></div><div class="body mono"><div><i class="dot" style="display:inline-block"></i> <span data-i18n="avail2">online</span></div><div id="act" style="color:var(--mut)"></div></div></aside>
+<dialog id="dlg" aria-labelledby="dT"><div class="win"><div class="tb mono"><i></i><b id="dP"></b><button class="xbtn" id="dX" aria-label="Fechar">[x]</button></div><div class="body"><div class="pv" id="dV"></div><h3 id="dT" style="font-size:2rem"></h3><p id="dD"></p><div class="tech" id="dTech"></div><div class="acts"><a class="btn" id="dL" href="#"></a><a class="btn alt" id="dG" href="#">GitHub</a></div></div></div></dialog>
+<div id="toast" role="status"></div>
+ 
+<script>
+
+const T={pt:{skip:"clique para pular",m1:"Início",m2:"Sobre",m3:"Inventário",m4:"Projetos",m5:"Contato",avail:"disponível para novos projetos",avail2:"online e disponível",role:"Desenvolvedora Web & Aplicativos",tag:"Transformando ideias em experiências digitais, uma linha de código por vez.",cta1:"Abrir projetos",cta2:"Enviar mensagem",
+aT:"Quest log",aS:"Uma trajetória ainda em andamento, com muitos saves pela frente.",a1t:"personagem.sav",a1n:"4º semestre",a1:"Estudante de Análise e Desenvolvimento de Sistemas, aprendendo na prática o que vira produto de verdade.",a2t:"missao_atual.txt",a2:"Gosto de pegar uma ideia solta e transformar em um projeto que funciona: do rascunho no Figma ao botão que realmente faz algo.",a3t:"side_quests.dir",a3:"Sempre estudando algo novo, e curiosa por tudo que fica ao redor do código:",a3c:"tecnologia",
+sT:"Inventário",sS:"Ferramentas que carrego na mochila. Passe o mouse ou use o teclado para inspecionar cada item.",sD:"Selecione um item.",
+pT:"Meus Documentos",pS:"Cada projeto é uma pasta. Abra uma para ver o preview, as tecnologias e os links.",cT:"Caixa de entrada",cS:"Tem uma ideia, vaga ou projeto? A mensagem abaixo já está quase pronta.",cW:"nova_mensagem",cTo:"Para:",cSub:"Assunto:",cSv:"Vamos construir algo juntas?",cB:"Oi, Camila! Vi seu portfólio e gostaria de conversar sobre...",cBtn:"Enviar e-mail",f1:"Feito com carinho e café por Camila Costa",
+open:"Acessar projeto",soon:"link em breve",close:"Fechar",theme:["Tema escuro","Tema claro"],mailSub:"Contato pelo portfólio",
+cats:["Front-end","Back-end","Ferramentas","Outros conhecimentos"],
+sk:{HTML:"Estrutura e semântica das páginas.",CSS:"Layout, responsividade e animações.",JavaScript:"Interatividade e lógica no navegador.",React:"Interfaces com componentes reutilizáveis.",Python:"Scripts, automações e lógica de back-end.",PHP:"Aplicações web no servidor.",MySQL:"Modelagem e consultas em banco de dados.","APIs":"APIs e integrações entre sistemas.",Git:"Controle de versão do código.",GitHub:"Repositórios e colaboração.",Figma:"Protótipos e design de interfaces.",ClickUp:"Organização de tarefas e projetos.","Hardware":"Montagem e componentes de computadores.","Manutenção":"Manutenção de computadores.","Redes":"Noções de redes e infraestrutura.","Automação":"Automação e tecnologia no dia a dia."},
+skn:{APIs:"APIs e integrações",Hardware:"Hardware",Manutenção:"Manutenção de PCs",Redes:"Redes e infra",Automação:"Automação"},
+pr:[["Vértice","E-commerce de streetwear com identidade visual própria, catálogo, carrinho de compras, central de atendimento e funcionalidades de back-end."],["Zyvo Lanches","E-commerce de lanches com carrinho, gerenciamento de pedidos e experiência de compra intuitiva."],["FitCoach","Plataforma fitness para o dia a dia do treino: o aluno recebe o treino do dia, registra cada série e mostra sua evolução para quem o acompanha."],["MoneyControl","Projeto acadêmico de controle financeiro, com organização de despesas, metas e acompanhamento financeiro."]],
+egg1:"♥ Você achou um easter egg: código Konami aceito. +30 vidas de café.",egg2:"Psst... o coração do menu guarda um segredo. Continue clicando.",egg3:"♥ Save game concluído. Obrigada por explorar com calma."},
+en:{skip:"click to skip",m1:"Home",m2:"About",m3:"Inventory",m4:"Projects",m5:"Contact",avail:"available for new projects",avail2:"online and available",role:"Web & App Developer",tag:"Turning ideas into digital experiences, one line of code at a time.",cta1:"Open projects",cta2:"Send a message",
+aT:"Quest log",aS:"A journey still in progress, with plenty of saves ahead.",a1t:"character.sav",a1n:"4th semester",a1:"Systems Analysis and Development student, learning by building what becomes a real product.",a2t:"current_quest.txt",a2:"I like taking a loose idea and turning it into something that works: from a Figma sketch to a button that actually does something.",a3t:"side_quests.dir",a3:"Always learning something new, and curious about everything around the code:",a3c:"technology",
+sT:"Inventory",sS:"Tools I carry in my backpack. Hover or use the keyboard to inspect each item.",sD:"Select an item.",
+pT:"My Documents",pS:"Every project is a folder. Open one to see its preview, technologies and links.",cT:"Inbox",cS:"Got an idea, a job or a project? The message below is almost ready.",cW:"new_message",cTo:"To:",cSub:"Subject:",cSv:"Let’s build something together?",cB:"Hi Camila! I saw your portfolio and would like to talk about...",cBtn:"Send email",f1:"Made with care and coffee by Camila Costa",
+open:"Open project",soon:"link coming soon",close:"Close",theme:["Dark mode","Light mode"],mailSub:"Contact via portfolio",
+cats:["Front-end","Back-end","Tools","Other skills"],
+sk:{HTML:"Page structure and semantics.",CSS:"Layout, responsiveness and animation.",JavaScript:"Interactivity and browser logic.",React:"Interfaces built from reusable components.",Python:"Scripts, automation and back-end logic.",PHP:"Server-side web applications.",MySQL:"Database modeling and queries.","APIs":"APIs and system integrations.",Git:"Code version control.",GitHub:"Repositories and collaboration.",Figma:"Prototypes and interface design.",ClickUp:"Task and project organization.","Hardware":"Building and understanding computer parts.","Manutenção":"Computer maintenance.","Redes":"Networking and infrastructure basics.","Automação":"Automation and everyday tech."},
+skn:{APIs:"APIs & integrations",Hardware:"Hardware",Manutenção:"PC maintenance",Redes:"Networks & infra",Automação:"Automation"},
+pr:[["Vértice","Streetwear e-commerce with its own visual identity, catalog, shopping cart, support center and back-end features."],["Zyvo Lanches","Snack e-commerce with cart, order management and an intuitive buying experience."],["FitCoach","Fitness platform for everyday training: students get the workout of the day, log each set and share their progress with whoever follows them."],["MoneyControl","Academic personal finance project: expense organization, goals and financial tracking."]],
+egg1:"♥ Easter egg found: Konami code accepted. +30 coffee lives.",egg2:"Psst... the menu heart hides a secret. Keep clicking.",egg3:"♥ Game saved. Thanks for exploring slowly."}};
+
+
+const CATS=[["HTML5","CSS3","JavaScript","TypeScript","React.js","Next.js"],["Python","PHP","Java","Node.js","C","C++"],["MySQL","PostgreSQL","SQL"],["Git","GitHub","VS Code","Figma","Postman","APIs REST","ClickUp"],["Hardware","Manutenção","Redes","Cloud","Inglês","Automação","Integrações"]];
+const ICON=[["5","3","JS","TS","⚛","N"],["Py","<?","Jv","⬢","C","C+"],["▤","Pg","SQL"],["±","Gh","VS","◇","↗","{}","✓"],["▣","⚙","⌁","☁","Aa","↻","⇄"]];
+ 
+/* Projetos. url = link do projeto online, repo = link do GitHub.
+
+   Deixar url:"" se ainda não houver link (o botão fica desativado).
+
+   wip:true mostra a etiqueta "em desenvolvimento". */
+
+const PROJ = [
+  {
+    id: "vertice",
+    img: "img/vertice.png",
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    url: "https://e-commerce-vertice.vercel.app/",
+    repo: "https://github.com/Eu-Vitoria"
+  },
+  {
+    id: "zyvo",
+    img: "img/zyvo.jpg",
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    url: "",
+    repo: "https://github.com/Eu-Vitoria",
+    wip: true
+  },
+  {
+    id: "fitcoach",
+    img: "img/fitcoach.jpg",
+    stack: ["HTML", "CSS", "ReactNative"],
+    url: "",
+    repo: "https://github.com/Eu-Vitoria",
+    wip: true
+  },
+  {
+    id: "money",
+    img: "img/MoneyControl.png",
+    stack: ["Python", "MySQL"],
+    url: "",
+    repo: "https://github.com/Eu-Vitoria"
+  }
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("lang")||((navigator.language||"pt").toLowerCase().startsWith("pt")?"pt":"en"),cur=null;
+const t=k=>T[lang][k];
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),3600)}
+ 
+/* i18n */
+function render(){
+ document.documentElement.lang=lang==="pt"?"pt-BR":"en";
+ $$("[data-i18n]").forEach(n=>{const v=T[lang][n.dataset.i18n];if(typeof v==="string")n.textContent=v});
+ document.title=lang==="pt"?"Camila Costa — Desenvolvedora Web & Aplicativos":"Camila Costa — Web & App Developer";
+ $("#bLang").textContent=lang==="pt"?"PT ▸ en":"EN ▸ pt";$("#bLang").setAttribute("aria-label",lang==="pt"?"Mudar idioma para inglês":"Switch language to Portuguese");
+ $("#bTheme").textContent=t("theme")[isDark()?1:0];
+ invDraw();
+ $("#desk").innerHTML=PROJ.map((p,i)=>`<button class="fold" data-p="${i}" aria-haspopup="dialog">${folder()}<span class="lb px">${t("pr")[i][0]}</span><small class="mono">${p.id}/</small>${p.wip?`<span class="wip">🚧 ${t("wip")}</span>`:""}</button>`).join("");
+ $("#dX").setAttribute("aria-label",t("close"));$("#desc").textContent=t("sD");
+ $("#mailBtn").href="mailto:camila.devp@gmail.com?subject="+encodeURIComponent(t("mailSub"));
+ $("#waBtn").href="https://wa.me/5541987836604?text="+encodeURIComponent(t("waMsg"));
+ if(cur!==null&&$("#dlg").open)fill(cur);
+}
+function folder(){return`<svg viewBox="0 0 92 72" aria-hidden="true"><path d="M4 12h30l8 8h46v46H4z" fill="var(--lil)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M4 28h84v38H4z" fill="var(--lav)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M38 47h16" stroke="var(--rose)" stroke-width="4"/></svg>`}
+$("#bLang").onclick=()=>{lang=lang==="pt"?"en":"pt";store.set("lang",lang);render()};
+ 
+/* theme */
+const mq=matchMedia("(prefers-color-scheme: dark)");
+function isDark(){const d=document.documentElement.dataset.theme;return d?d==="dark":mq.matches}
+function setTheme(d,save){document.documentElement.dataset.theme=d;if(save)store.set("theme",d);$("#bTheme").textContent=t("theme")[isDark()?1:0]}
+const st=store.get("theme");if(st)document.documentElement.dataset.theme=st;
+$("#bTheme").onclick=()=>{document.body.classList.add("themed");setTheme(isDark()?"light":"dark",true)};
+mq.onchange=()=>{if(!store.get("theme"))render()};
+ 
+/* skills */
+document.addEventListener("mouseover",e=>{const s=e.target.closest(".slot");if(s)$("#desc").textContent="▸ "+(T[lang].skn[s.dataset.s]||s.dataset.s)+": "+t("sk")[s.dataset.s]});
+document.addEventListener("focusin",e=>{const s=e.target.closest(".slot");if(s)$("#desc").textContent="▸ "+(T[lang].skn[s.dataset.s]||s.dataset.s)+": "+t("sk")[s.dataset.s]});
+ 
+/* projects dialog */
+const PV=[`<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="var(--lav)"/><rect x="20" y="20" width="90" height="100" fill="var(--win)" stroke="var(--ink)" stroke-width="2"/><path d="M40 40l16-8 10 8 10-8 16 8-8 14h-10v34H58V54H48z" fill="var(--ink)"/><rect x="130" y="20" width="170" height="14" fill="var(--ink)"/><rect x="130" y="46" width="120" height="8" fill="var(--rose)"/><rect x="130" y="64" width="150" height="8" fill="var(--lil)"/><rect x="130" y="96" width="70" height="24" fill="var(--ink)"/></svg>`,
+`<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="var(--bg2)"/><circle cx="90" cy="76" r="48" fill="var(--lil)" stroke="var(--ink)" stroke-width="2"/><path d="M52 70q38-34 76 0z" fill="var(--rose)" stroke="var(--ink)" stroke-width="2"/><rect x="52" y="82" width="76" height="8" fill="var(--ink)"/><path d="M56 98h68q-6 14-34 14t-34-14z" fill="var(--win)" stroke="var(--ink)" stroke-width="2"/><rect x="190" y="30" width="100" height="14" fill="var(--ink)"/><rect x="190" y="56" width="70" height="8" fill="var(--mut)"/><rect x="190" y="92" width="80" height="26" fill="var(--rose)" stroke="var(--ink)" stroke-width="2"/></svg>`,
+`<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#28262D"/><rect x="80" y="40" width="160" height="62" rx="26" fill="var(--lil)" stroke="#E6DDF4" stroke-width="2"/><path d="M118 56v30M103 71h30" stroke="#28262D" stroke-width="7"/><circle cx="194" cy="64" r="7" fill="var(--rose)"/><circle cx="214" cy="80" r="7" fill="#28262D"/><text x="160" y="26" font-family="VT323" font-size="20" text-anchor="middle" fill="#E6DDF4">PRESS START</text></svg>`,
+`<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="var(--lav)"/><rect x="30" y="86" width="32" height="34" fill="var(--lil)" stroke="var(--ink)" stroke-width="2"/><rect x="80" y="62" width="32" height="58" fill="var(--rose)" stroke="var(--ink)" stroke-width="2"/><rect x="130" y="40" width="32" height="80" fill="var(--lil)" stroke="var(--ink)" stroke-width="2"/><rect x="180" y="72" width="32" height="48" fill="var(--rose)" stroke="var(--ink)" stroke-width="2"/><rect x="236" y="30" width="60" height="10" fill="var(--ink)"/><rect x="236" y="52" width="40" height="6" fill="var(--mut)"/><path d="M26 120h200" stroke="var(--ink)" stroke-width="2"/></svg>`];
+function link(a,u,label){a.textContent=label;if(u){a.href=u;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.title=""}else{a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");a.title=t("soon")}}
+function fill(i){const p=PROJ[i],d=t("pr")[i];$("#dP").textContent=p.id+".exe";$("#dV").style.aspectRatio=p.img?"16/9":"";$("#dV").innerHTML=p.img?`<img src="${p.img}" alt="${d[0]}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:PV[i];$("#dT").textContent=d[0];$("#dD").textContent=d[1];
+ $("#dTech").innerHTML=(p.wip?`<span class="wip">🚧 ${t("wip")}</span>`:"")+p.stack.map(s=>`<span class="chip mono">${s}</span>`).join("");link($("#dL"),p.url,t("open")+" ↗");link($("#dG"),p.repo,"GitHub")}
+document.addEventListener("click",e=>{const f=e.target.closest(".fold");if(f){cur=+f.dataset.p;fill(cur);$("#dlg").showModal()}
+ const a=e.target.closest("a[aria-disabled=true]");if(a){e.preventDefault();toast(t("soon"))}});
+$("#dX").onclick=()=>$("#dlg").close();$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+ 
+/* novos textos (i18n) do inventário, WhatsApp e etiqueta "em desenvolvimento" */
+const X={pt:{wip:"em desenvolvimento",cats:["Front-end","Back-end","Banco de dados","Ferramentas e dev","Outros conhecimentos"],sS:"Conhecimentos e ferramentas que estudo ou explorei, sem níveis de domínio inventados. Abra uma pasta e selecione um item.",waW:"whatsapp_preview",waN:"Camila Costa",waS:"disponível para conversar",w1:"Oi! Que bom ter você por aqui.",w2:"Está procurando uma desenvolvedora para seu projeto?",w3:"Vamos conversar? ♡",wIn:"Digite uma mensagem",wNote:"Prévia visual ilustrativa. Não é um chat real.",waBtn:"Conversar no WhatsApp",waMsg:"Olá, Camila! Conheci seu portfólio e gostaria de conversar sobre um projeto.",
+skn:{Hardware:"Hardware e montagem",Manutenção:"Manutenção de PCs",Redes:"Redes e infra",Cloud:"Cloud Computing",Integrações:"Integrações entre sistemas"},
+sk:{HTML5:"Estrutura e semântica de páginas.",CSS3:"Layout, responsividade e animações.",JavaScript:"Interatividade e lógica no navegador.",TypeScript:"Tipagem estática para JavaScript.","React.js":"Interfaces com componentes reutilizáveis.","Next.js":"Framework React para aplicações web.",Python:"Scripts, automações e lógica.",PHP:"Aplicações web no servidor.",Java:"Programação orientada a objetos.","Node.js":"JavaScript fora do navegador.",C:"Fundamentos de programação.","C++":"Programação estruturada e orientada a objetos.",MySQL:"Banco de dados relacional.",PostgreSQL:"Banco de dados relacional open source.",SQL:"Consultas e modelagem de dados.",Git:"Controle de versão.",GitHub:"Repositórios e colaboração.","VS Code":"Editor de código.",Figma:"Protótipos e design de interfaces.",Postman:"Testes e exploração de APIs.","APIs REST":"Comunicação entre sistemas via HTTP.",ClickUp:"Organização de tarefas e projetos.",Hardware:"Montagem e componentes de computadores.",Manutenção:"Manutenção de computadores.",Redes:"Noções de redes e infraestrutura.",Cloud:"Conceitos de Cloud Computing.",Inglês:"Idioma, base para estudar documentação.",Automação:"Automação e tecnologia no dia a dia.",Integrações:"Conectar sistemas diferentes."}},
+en:{wip:"in development",cats:["Front-end","Back-end","Databases","Tools & dev","Other skills"],sS:"Knowledge and tools I have studied or explored, with no invented proficiency levels. Open a folder and select an item.",waW:"whatsapp_preview",waN:"Camila Costa",waS:"available to chat",w1:"Hi! So nice to have you here.",w2:"Looking for a developer for your project?",w3:"Shall we talk? ♡",wIn:"Type a message",wNote:"Illustrative visual preview. Not a real chat.",waBtn:"Chat on WhatsApp",waMsg:"Hello, Camila! I found your portfolio and would like to talk about a project.",
+skn:{Hardware:"Hardware & PC building",Manutenção:"PC maintenance",Redes:"Networks & infra",Cloud:"Cloud Computing",Inglês:"English",Automação:"Automation",Integrações:"System integrations"},
+sk:{HTML5:"Page structure and semantics.",CSS3:"Layout, responsiveness and animation.",JavaScript:"Interactivity and browser logic.",TypeScript:"Static typing for JavaScript.","React.js":"Interfaces from reusable components.","Next.js":"React framework for web apps.",Python:"Scripts, automation and logic.",PHP:"Server-side web applications.",Java:"Object-oriented programming.","Node.js":"JavaScript outside the browser.",C:"Programming fundamentals.","C++":"Structured and object-oriented programming.",MySQL:"Relational database.",PostgreSQL:"Open source relational database.",SQL:"Queries and data modeling.",Git:"Version control.",GitHub:"Repositories and collaboration.","VS Code":"Code editor.",Figma:"Prototypes and interface design.",Postman:"Testing and exploring APIs.","APIs REST":"System communication over HTTP.",ClickUp:"Task and project organization.",Hardware:"Building and understanding computer parts.",Manutenção:"Computer maintenance.",Redes:"Networking and infrastructure basics.",Cloud:"Cloud Computing concepts.",Inglês:"Language, a base for reading documentation.",Automação:"Automation and everyday tech.",Integrações:"Connecting different systems."}}};
+for(const l in X){const{sk,skn,...r}=X[l];Object.assign(T[l],r);Object.assign(T[l].sk,sk);Object.assign(T[l].skn,skn)}
+ 
+/* inventário em pastas */
+let invCat=0,invSel=null;
+function invDraw(){const tabs=CATS.map((c,i)=>`<button class="tab mono" role="tab" id="tab${i}" aria-selected="${i===invCat}" aria-controls="panel" data-c="${i}">${folder()}${t("cats")[i]} <small>${c.length}</small></button>`).join("");
+ const items=CATS[invCat].map((s,j)=>`<button class="slot mono${s===invSel?" sel":""}" style="--i:${j}" data-s="${s}" aria-pressed="${s===invSel}"><em>${ICON[invCat][j]}</em>${T[lang].skn[s]||s}</button>`).join("");
+ $("#inv").innerHTML=`<div class="tabs" role="tablist">${tabs}</div><div id="panel" role="tabpanel" aria-labelledby="tab${invCat}"><div class="slots">${items}</div></div>`}
+document.addEventListener("click",e=>{const tb=e.target.closest(".tab");if(tb){invCat=+tb.dataset.c;invSel=null;invDraw();$("#tab"+invCat).focus();return}
+ const s=e.target.closest(".slot");if(s){invSel=invSel===s.dataset.s?null:s.dataset.s;$$(".slot").forEach(n=>{const on=n.dataset.s===invSel;n.classList.toggle("sel",on);n.setAttribute("aria-pressed",on)})}});
+ 
+/* boot */
+const lines=["camila.os v1.0 (c) 2026","memória ......... ok","carregando paleta lilás ...","montando inventário ...","pronto. bem-vinda."];
+function boot(){const b=$("#boot");if(store.get("booted")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches){b.classList.add("off");return}
+ let i=0;const end=()=>{clearInterval(h);$("#bf").style.width="100%";setTimeout(()=>{b.classList.add("off");store.set("booted","1")},350)};
+ const h=setInterval(()=>{if(i<lines.length){$("#bl").textContent+=lines[i]+"\n";$("#bf").style.width=((++i)/lines.length*90)+"%"}else end()},420);
+ b.onclick=end;addEventListener("keydown",()=>b.classList.contains("off")||end(),{once:true})}
+ 
+/* mouse parallax */
+const stg=$("#stage");if(stg&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches)addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$$(".fl").forEach(n=>{const d=+n.dataset.d;n.style.transform=`translate(${x*d}px,${y*d}px)`});stg.querySelector("svg").style.transform=`translate(${x*-8}px,${y*-8}px)`});
+ 
+/* clock + status */
+const acts=["aprendendo React","compilando café","caçando bugs","desenhando no Figma"],actsE=["learning React","compiling coffee","hunting bugs","sketching in Figma"];let ai=0;
+function tick(){$("#clk").textContent=new Intl.DateTimeFormat(lang==="pt"?"pt-BR":"en-US",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}).format(new Date())+" BRT";$("#act").textContent="▸ "+(lang==="pt"?acts:actsE)[ai%4]}
+setInterval(tick,1000);setInterval(()=>{ai++;tick()},5000);
+ 
+/* scroll reveal + nav highlight */
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});$$(".rv").forEach(n=>io.observe(n));
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$(".menubar nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});$$("section").forEach(s=>so.observe(s));
+ 
+/* easter eggs */
+let n=0;$("#lg").onclick=()=>{n++;if(n===3)toast(t("egg2"));if(n===7){toast(t("egg3"));document.body.animate([{filter:"hue-rotate(0)"},{filter:"hue-rotate(40deg)"},{filter:"hue-rotate(0)"}],{duration:1200})}};
+const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ki=0;
+addEventListener("keydown",e=>{ki=e.key===K[ki]?ki+1:(e.key===K[0]?1:0);if(ki===K.length){ki=0;toast(t("egg1"))}});
+console.log("%c♥ camila.os","color:#C98B9B;font:20px monospace","\nOlá, curiosa! / Hi, curious one! camila.devp@gmail.com");
+render();boot();tick();
+
+</script>
+</body>
+</html>
