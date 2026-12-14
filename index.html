@@ -76,14 +76,68 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-style:italic;font-weight:400;margin-bot
 @media(max-width:700px){.quest .win{transform:none!important}}
 .chip{display:inline-block;margin:4px 6px 0 0;padding:1px 10px;border:1.5px solid var(--ink);border-radius:99px;background:var(--lav)}
 .big{font-size:2.6rem;font-family:"VT323";line-height:1;color:var(--rose)}
-/* skills */
 
-.inv{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.slot{border:1.5px solid var(--ink);background:var(--bg);padding:10px 8px;text-align:left;border-radius:3px;display:flex;gap:8px;align-items:center;min-height:48px;transition:background .15s,transform .15s}
-.slot:hover,.slot:focus-visible{background:var(--lil);color:#28262D;transform:translateY(-2px)}
-.slot em{font-style:normal;font-family:"VT323";font-size:1.3rem;width:26px;text-align:center;color:var(--rose)}.slot:hover em{color:#28262D}
-#desc{margin-top:20px;min-height:3.4em;border:1.5px dashed var(--ink);padding:10px 16px;background:var(--win);border-radius:4px}
+/* skills (inventário) */
+
+.inv{display:block}
+
+/* grade dos itens: sempre lado a lado */
+.slots{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+
+.slot{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:auto;
+  min-height:48px;
+  border:1.5px solid var(--ink);
+  background:var(--bg);
+  padding:8px;
+  text-align:left;
+  border-radius:3px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  overflow:hidden;
+  font-size:.85rem;
+  line-height:1.2;
+  transition:background .15s,transform .15s;
+}
+
+.slot:hover,
+.slot:focus-visible{
+  background:var(--lil);
+  color:#28262D;
+  transform:translateY(-2px);
+}
+
+.slot em{
+  font-style:normal;
+  font-family:"VT323";
+  font-size:1.3rem;
+  width:26px;
+  flex:0 0 26px;
+  text-align:center;
+  color:var(--rose);
+}
+
+.slot:hover em{color:#28262D}
+
+#desc{
+  margin-top:20px;
+  min-height:3.4em;
+  border:1.5px dashed var(--ink);
+  padding:10px 16px;
+  background:var(--win);
+  border-radius:4px;
+}
 
 /* projetos */
 .desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:26px}
@@ -120,8 +174,9 @@ footer{max-width:1120px;margin:60px auto 0;padding:24px 20px 40px;border-top:1.5
 .wn{margin:0;padding:10px 14px 0;color:var(--mut)}.wa .acts{padding:12px 14px 16px}.waB{background:var(--ink);color:var(--lil);width:100%;justify-content:center;padding:13px 18px;font-size:.95rem}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-1.5px;position:relative;z-index:1}
 .tab{border:1.5px solid var(--ink);border-bottom:0;background:var(--lav);padding:6px 14px 6px 10px;border-radius:6px 6px 0 0;display:flex;gap:8px;align-items:center;transition:transform .2s,background .2s}.tab svg{width:20px}.tab:hover{transform:translateY(-3px)}.tab[aria-selected=true]{background:var(--win);padding-bottom:9px}.tab small{color:var(--mut)}
-#inv{display:block}#panel{border:1.5px solid var(--ink);background:var(--win);box-shadow:5px 5px 0 var(--sh);border-radius:0 6px 6px 6px;padding:20px}
-#panel .slots{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.slot{animation:pop .35s backwards;animation-delay:calc(var(--i)*40ms)}.slot.sel{background:var(--ink);color:var(--bg)}.slot.sel em{color:var(--lil)}
+#panel{border:1.5px solid var(--ink);background:var(--win);box-shadow:5px 5px 0 var(--sh);border-radius:0 6px 6px 6px;padding:20px}
+.slot{animation:pop .35s backwards;animation-delay:calc(var(--i)*40ms)}.slot.sel{background:var(--ink);color:var(--bg)}.slot.sel em{color:var(--lil)}
+
 /* status widget + toast */
 #stat{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:215px;font-size:.78rem}#stat .body{padding:8px 12px}
 #toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;z-index:90;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;transition:.4s;pointer-events:none;text-align:center;max-width:90vw}
@@ -330,7 +385,7 @@ button, a {
     font-size: 2.3rem;
   }
 
-  /* Inventário */
+  /* Inventário: sempre 2 colunas lado a lado */
   .tabs {
     gap: 4px;
     overflow-x: auto;
@@ -355,20 +410,22 @@ button, a {
 
   #panel .slots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+    gap: 6px;
   }
 
   .slot {
     min-width: 0;
     min-height: 48px;
     padding: 8px 6px;
+    gap: 6px;
     font-size: .7rem;
+    line-height: 1.15;
     overflow-wrap: anywhere;
   }
 
   .slot em {
     width: 20px;
-    flex: none;
+    flex: 0 0 20px;
     font-size: 1.1rem;
   }
 
@@ -523,12 +580,16 @@ button, a {
     width: 65px;
   }
 
+  /* continua com 2 colunas lado a lado */
   #panel .slots {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
   }
 
   .slot {
-    font-size: .78rem;
+    font-size: .66rem;
+    padding: 6px 5px;
+    gap: 5px;
   }
 
   .btn {
@@ -568,7 +629,6 @@ button, a {
   }
 }
 
-
 </style>
 </head>
 <body>
@@ -599,7 +659,7 @@ button, a {
   <circle cx="312" cy="258" r="5" fill="var(--rose)"/></svg>
   <span class="fl px" data-d="26" style="top:2%;right:0">&lt;/&gt;</span>
   <span class="fl px" data-d="-20" style="bottom:12%;left:-4%">.zip ♥</span>
-  <span class="fl px" data-d="34" style="bottom:2%;right:6%">100% café</span>
+  <span class="fl px" data-d="34" style="bottom:2%;right:6%">100% Dev</span>
  </div>
 </section>
  
@@ -642,7 +702,7 @@ button, a {
 </div>
 </section>
 </main>
-<footer class="mono"><span data-i18n="f1">Feito com carinho e café por Camila Costa</span><span>© 2026 · camila.dev v1.0</span></footer>
+<footer class="mono"><span data-i18n="f1">Feito com carinho por Camila Costa</span><span>© 2026 · camila.dev v1.0</span></footer>
  
 <aside id="stat" class="win" aria-label="Status"><div class="tb mono"><i></i><b>status.sys</b></div><div class="body mono"><div><i class="dot" style="display:inline-block"></i> <span data-i18n="avail2">online</span></div><div id="act" style="color:var(--mut)"></div></div></aside>
 <dialog id="dlg" aria-labelledby="dT"><div class="win"><div class="tb mono"><i></i><b id="dP"></b><button class="xbtn" id="dX" aria-label="Fechar">[x]</button></div><div class="body"><div class="pv" id="dV"></div><h3 id="dT" style="font-size:2rem"></h3><p id="dD"></p><div class="tech" id="dTech"></div><div class="acts"><a class="btn" id="dL" href="#"></a><a class="btn alt" id="dG" href="#">GitHub</a></div></div></div></dialog>
@@ -673,7 +733,7 @@ egg1:"♥ Easter egg found: Konami code accepted. +30 coffee lives.",egg2:"Psst.
 
 
 const CATS=[["HTML5","CSS3","JavaScript","TypeScript","React.js","Next.js"],["Python","PHP","Java","Node.js","C","C++"],["MySQL","PostgreSQL","SQL"],["Git","GitHub","VS Code","Figma","Postman","APIs REST","ClickUp"],["Hardware","Manutenção","Redes","Cloud","Inglês","Automação","Integrações"]];
-const ICON=[["5","3","JS","TS","⚛","N"],["Py","<?","Jv","⬢","C","C+"],["▤","Pg","SQL"],["±","Gh","VS","◇","↗","{}","✓"],["▣","⚙","⌁","☁","Aa","↻","⇄"]];
+const ICON=[["5","3","JS","TS","⚛","N"],["Py","&lt;?","Jv","⬢","C","C+"],["▤","Pg","SQL"],["±","Gh","VS","◇","↗","{}","✓"],["▣","⚙","⌁","☁","Aa","↻","⇄"]];
  
 /* Projetos. url = link do projeto online, repo = link do GitHub.
 
